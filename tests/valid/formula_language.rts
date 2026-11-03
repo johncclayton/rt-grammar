@@ -106,6 +106,7 @@ Data:
 	t_strFns:		GetField(?Symbol, ".", 1) + ToNum(?Symbol) + ToNum(?Symbol, 1) + ToDate(?LocalTime)
 	t_fmt:		Format("alloc={##} exp={%}", 100000, 0.855)
 	t_fmtDate:	FormatDate(BarDate, "yyyy-mm-dd")
+	t_strSingle:	Length(Replace(?Symbol, '"', "")) + Length('a "b"')
 	t_typed:		DataType(C, 1) + TargetPrice(MA(C,20), 100) + TargetPrice(MA(C,20), 100, 50)
 	t_assertion:	Assert(C > 0, "close must be positive")
 	t_debugging:	DebugEval(BarNum = 1, C)

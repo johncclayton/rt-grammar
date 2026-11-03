@@ -632,7 +632,9 @@ SLASH: "/"
 CARET: "^"
 
 NUMBER: /\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?/
-STRING: /"[^"\n]*"/
+// Either quote character delimits a string, and the other may appear inside
+// it -- which is how a formula strips double quotes: Replace(x, '"', "").
+STRING: /"[^"\n]*"|'[^'\n]*'/
 
 // Identifiers, including all built-ins: C, Close, ATR, BarsHeld, InSPX,
 // S.Equity, T.Profit, ...  RealTest resolves these by name at parse time;
